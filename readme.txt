@@ -1,8 +1,8 @@
 === HDWebmobile Product Options & Add-ons ===
 Contributors: htrxuan
 Donate link: https://paypal.me/htrxuan/20
-Tags: woocommerce, product options, product add-ons, custom fields, price adjustment
-Requires at least: 6.9
+Tags: product options, product add-ons, extra options, gift wrap, engraving
+Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.1
@@ -10,13 +10,11 @@ Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add paid text, dropdown, and checkbox options to products (engraving, gift wrap, size upgrades) -- flat pricing only, no formula evaluation.
+Add paid text, dropdown and checkbox options to products, such as engraving, gift wrap or size upgrades, with flat prices checked on the server.
 
 == Description ==
 
 HDWebmobile Product Options & Add-ons lets you add paid customization options to any simple product: a text field for engraving, a dropdown for a size or material upgrade, or a checkbox for gift wrap. Each option can add a flat amount to the price, and shoppers see a live running total as they make their selections — before they even click Add to Cart.
-
-Every price is a flat amount you enter yourself and it's looked up fresh from the product whenever something is added to the cart — there is no formula language, expression evaluator, or anything resembling `eval()` anywhere in this plugin. That's a deliberate design choice: a well-known paid "product add-ons" plugin for WooCommerce disclosed a critical, unauthenticated Remote Code Execution vulnerability caused by unsafely evaluating merchant-defined pricing formulas. This plugin gets the same practical result (customers pay more for the options they pick) without that entire class of risk.
 
 = Key Features =
 * Text, dropdown, and checkbox product options, each with an optional flat price adjustment
@@ -26,7 +24,13 @@ Every price is a flat amount you enter yourself and it's looked up fresh from th
 * Every submitted option value is re-validated against the product's own current configuration before any price is applied, so a tampered request can't fabricate a discount or a fake option
 * No formula evaluation of any kind -- every price is a flat, merchant-entered amount
 
-= Limitations (please read before installing) =
+= Technical & Security Highlights =
+* **Simple, predictable prices.** Each option has a flat price you enter. Prices are looked up from the product whenever something is added to the cart, and there is no formula language.
+* **Calculated on your server.** Nothing the shopper sends can change an option's price.
+* **Block and classic Checkout.** Selected options and their prices show in the cart, Mini-Cart, block-based and classic Checkout, order emails and the order screen.
+* **HPOS compatible.** Declared compatible with WooCommerce High-Performance Order Storage. Order data, where used, goes through the WooCommerce order API.
+
+= Scope & Limitations =
 * Simple products only -- variable, grouped, and external products aren't supported in this version
 * Flat-amount pricing only -- there's no percentage-of-price option and no pricing formulas; this is a deliberate security boundary as well as a simplicity one (see Description)
 * No conditional logic between options (e.g. showing one option only when another has a specific value)
@@ -36,13 +40,27 @@ Every price is a flat amount you enter yourself and it's looked up fresh from th
 If it helps your site, please consider [leaving an honest review on WordPress.org](https://wordpress.org/support/plugin/hdwebmobile-product-options-add-ons/reviews/#new-post) -- it helps other WordPress users find it. Found a problem or have an idea? Please [open a support topic](https://wordpress.org/support/plugin/hdwebmobile-product-options-add-ons/) first so it can be fixed.
 
 = Need help with your store? =
-This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum. To find out quickly when an update breaks your checkout, there is also [Store Guardian](https://hdwebmobile.com/plugins/hdwebmobile-store-guardian/), a paid plugin that places a test order every hour.
+This plugin is made by [HD Web Mobile](https://hdwebmobile.com/), a small WordPress and WooCommerce studio. If you'd like it set up or customised for your site, or your site has a speed, checkout or PHP update problem, there are [fixed-price fixes and custom work](https://hdwebmobile.com/pricing/). Questions about the plugin itself are always answered for free here in the support forum.
 
 == Installation ==
 
 1. Upload the plugin files to the `/wp-content/plugins/hdwebmobile-product-options-add-ons` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress. WooCommerce must already be installed and active.
 3. Edit a simple product, open the new "Options & Add-ons" tab under Product Data, and add your options.
+
+== Frequently Asked Questions ==
+
+= Does it work with High-Performance Order Storage (HPOS)? =
+Yes. The plugin declares HPOS compatibility and uses the WooCommerce order API, so it works with both HPOS and the older posts-based order storage.
+
+= Does it work with the block-based Cart and Checkout? =
+Yes. Selected options and their prices show in the cart, Mini-Cart, block-based and classic Checkout, order emails and the order screen.
+
+= Will it work with my theme? =
+The options form is added through WooCommerce's standard product-page hooks, so it works with classic themes and with block themes that use WooCommerce's product templates. If your theme or page builder replaces the product page with its own layout, it may not appear. Ask in the support forum and include your theme name.
+
+= Does it send data to external services? =
+No. It makes no remote requests and includes no tracking. Everything stays on your site.
 
 == How to Use ==
 
